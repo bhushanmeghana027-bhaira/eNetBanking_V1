@@ -1,0 +1,2 @@
+C:\seleniumworkspace\seleniumwebdriver\eNetBanking_V1
+mvn clean install

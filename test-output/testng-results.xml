@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="3" total="7" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-06-15T17:42:04 IST" name="eBanking Suite" finished-at="2026-06-15T17:42:13 IST" duration-ms="9510">
+    <groups>
+      <group name="regression">
+        <method signature="TC_E2E_BankingFlow_004.verifyLogin()[pri:1, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" name="verifyLogin" class="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>
+        <method signature="TC_E2E_BankingFlow_004.verifyOpenNewAccount()[pri:2, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" name="verifyOpenNewAccount" class="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>
+        <method signature="TC_E2E_BankingFlow_004.verifyAccountOverview()[pri:3, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" name="verifyAccountOverview" class="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>
+        <method signature="TC_E2E_BankingFlow_004.verifyTransferFunds()[pri:4, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" name="verifyTransferFunds" class="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>
+      </group> <!-- regression -->
+      <group name="smoke">
+        <method signature="TC_E2E_BankingFlow_004.verifyLogin()[pri:1, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" name="verifyLogin" class="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>
+      </group> <!-- smoke -->
+      <group name="banking">
+        <method signature="TC_E2E_BankingFlow_004.verifyLogin()[pri:1, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" name="verifyLogin" class="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>
+        <method signature="TC_E2E_BankingFlow_004.verifyOpenNewAccount()[pri:2, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" name="verifyOpenNewAccount" class="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>
+        <method signature="TC_E2E_BankingFlow_004.verifyAccountOverview()[pri:3, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" name="verifyAccountOverview" class="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>
+        <method signature="TC_E2E_BankingFlow_004.verifyTransferFunds()[pri:4, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" name="verifyTransferFunds" class="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>
+      </group> <!-- banking -->
+    </groups>
+    <test started-at="2026-06-15T17:42:04 IST" name="ChromeTest" finished-at="2026-06-15T17:42:13 IST" duration-ms="9510">
+      <class name="com.eNetBanking.testCases.TC_E2E_BankingFlow_004">
+        <test-method is-config="true" signature="setUp(java.lang.String)[pri:0, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" started-at="2026-06-15T17:42:04 IST" name="setUp" finished-at="2026-06-15T17:42:07 IST" duration-ms="2794" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[chrome]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyLogin()[pri:1, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" started-at="2026-06-15T17:42:07 IST" name="verifyLogin" finished-at="2026-06-15T17:42:08 IST" duration-ms="1089" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyLogin -->
+        <test-method signature="verifyOpenNewAccount()[pri:2, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" started-at="2026-06-15T17:42:08 IST" name="verifyOpenNewAccount" finished-at="2026-06-15T17:42:10 IST" depends-on-methods="com.eNetBanking.testCases.TC_E2E_BankingFlow_004.verifyLogin" duration-ms="1697" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyOpenNewAccount -->
+        <test-method signature="verifyAccountOverview()[pri:3, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" started-at="2026-06-15T17:42:10 IST" name="verifyAccountOverview" finished-at="2026-06-15T17:42:11 IST" depends-on-methods="com.eNetBanking.testCases.TC_E2E_BankingFlow_004.verifyOpenNewAccount" duration-ms="958" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyAccountOverview -->
+        <test-method signature="verifyTransferFunds()[pri:4, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" started-at="2026-06-15T17:42:11 IST" name="verifyTransferFunds" finished-at="2026-06-15T17:42:13 IST" depends-on-methods="com.eNetBanking.testCases.TC_E2E_BankingFlow_004.verifyAccountOverview" duration-ms="2584" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyTransferFunds -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.eNetBanking.testCases.TC_E2E_BankingFlow_004@302552ec]" started-at="2026-06-15T17:42:13 IST" name="tearDown" finished-at="2026-06-15T17:42:13 IST" duration-ms="148" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.eNetBanking.testCases.TC_E2E_BankingFlow_004 -->
+    </test> <!-- ChromeTest -->
+  </suite> <!-- eBanking Suite -->
+</testng-results>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extentreports>
+    
+    <!-- Theme: STANDARD / DARK -->
+    <configuration>
+        
+        <!-- Report Theme -->
+        <theme>DARK</theme>
+        
+        <!-- Document Title -->
+        <documentTitle>eBanking Automation Report</documentTitle>
+        
+        <!-- Report Name -->
+        <reportName>eBanking Test Execution Report</reportName>
+        
+        <!-- Encoding -->
+        <encoding>UTF-8</encoding>
+        
+        <!-- Timeline -->
+        <timelineEnabled>true</timelineEnabled>
+        
+        <!-- Protocol -->
+        <protocol>https</protocol>
+        
+        <!-- CSS Styling -->
+        <css>
+            <![CDATA[
+                .test-content { font-size: 14px; }
+            ]]>
+        </css>
+
+        <!-- JS Customization -->
+        <js>
+            <![CDATA[
+                console.log("Extent Report Loaded");
+            ]]>
+        </js>
+
+    </configuration>
+
+</extentreports>
