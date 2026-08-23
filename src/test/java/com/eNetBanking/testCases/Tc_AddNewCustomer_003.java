@@ -36,7 +36,7 @@ public class Tc_AddNewCustomer_003 extends BaseClass {
 		acp.enterConfirmPassword("Demo#1223");
 		acp.clickregSubmit();
 		
-		System.out.println(uUsername);
+		System.out.println("username is:"+uUsername);
 		
 		boolean res=driver.getPageSource().contains("Welcome");
 		if(res==true) {

@@ -4,12 +4,13 @@ import java.io.IOException;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import com.eNetBanking.utilities.RetryAnalyzer;
 
 import com.eNetBanking.pageObjects.LoginPage;
 
 public class TC_LoginPage_001 extends BaseClass{
 	
-	@Test
+	@Test(retryAnalyzer = RetryAnalyzer.class)
 	public void loginTest() throws IOException {
 		
 		logger.info("URL is opened");
@@ -21,7 +22,7 @@ public class TC_LoginPage_001 extends BaseClass{
 		lp.clickSubmit();
 		
 		System.out.println(driver.getTitle());
-		if(driver.getTitle().equals("ParaBank | Error")) {
+		if(driver.getTitle().equals("ParaBank | Accounts Overview")) {
 			Assert.assertTrue(true);
 			logger.info("login test passed");
 		}

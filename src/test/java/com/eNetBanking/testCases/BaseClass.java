@@ -63,7 +63,9 @@ public class BaseClass  {
 	
 	@AfterClass(alwaysRun = true)
 	public void tearDown() {
+		if (driver != null) {
 		driver.quit();
+		}
 	}
 	
 	public void captureScreen(WebDriver driver, String tname) throws IOException {

@@ -1,9 +1,0 @@
-com\eNetBanking\testCases\TC_LoginPage_001.class
-com\eNetBanking\utilities\Reporting.class
-com\eNetBanking\pageObjects\AddCustomerPage.class
-com\eNetBanking\pageObjects\LoginPage.class
-com\eNetBanking\testCases\BaseClass.class
-com\eNetBanking\testCases\Tc_LoginDDT_002.class
-com\eNetBanking\utilities\ReadConfig.class
-com\eNetBanking\testCases\Tc_AddNewCustomer_003.class
-com\eNetBanking\utilities\XlUtils.class

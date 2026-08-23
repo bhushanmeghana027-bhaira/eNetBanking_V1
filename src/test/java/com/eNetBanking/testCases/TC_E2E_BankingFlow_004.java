@@ -8,19 +8,26 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.eNetBanking.pageObjects.AccountsOverviewPage;
+import com.eNetBanking.pageObjects.BillPayPage;
 import com.eNetBanking.pageObjects.FindTransactionPage;
 import com.eNetBanking.pageObjects.LogOutClass;
 import com.eNetBanking.pageObjects.LoginPage;
 import com.eNetBanking.pageObjects.OpenNewAccPage;
 import com.eNetBanking.pageObjects.RequestLoanPage;
 import com.eNetBanking.pageObjects.TransferFundsPage;
+import com.eNetBanking.pageObjects.UpdateProfilePage;
 
 public class TC_E2E_BankingFlow_004  extends BaseClass{
 	 static String checkingBalanceBefore;
 	 static String savingsBalanceBefore;
 	 static String checkingBalanceAfter;
 	 static String savingsBalanceAfter;
-	 static double transferAmount = Double.parseDouble(rc.getTransferAmount());;
+	 static String checkingBalanceAfterBillPay;
+	 double transferAmount = Double.parseDouble(rc.getTransferAmount());
+	 static double billAmount = 25.00;
+	 static String billPayeeName;
+	 static String updatedStreet;
+	 static String updatedZip;
 	 
 	 
 	@Test(priority=1,groups={"smoke", "regression", "banking"})
@@ -183,7 +190,57 @@ public class TC_E2E_BankingFlow_004  extends BaseClass{
 	     logger.info("Step 5 completed");
 	 }
 	 
-	 @Test(priority=6, dependsOnMethods={"verifyFindTransactions"})
+	 @Test(priority=6, dependsOnMethods={"verifyFindTransactions"}, groups={"regression", "banking"})
+	 public void verifyBillPayment() {
+	     logger.info("=== Bill Payment Step 6 Started ===");
+	     BillPayPage bp = new BillPayPage(driver);
+ 
+	     billPayeeName = "Payee_" + randomString(5);
+	     String accNum = randomNum(6);
+ 
+	     bp.clickBillPay();
+	     logger.info("Bill Pay link clicked");
+ 
+	     bp.enterPayeeName(billPayeeName);
+	     bp.enterPayeeAddress(randomString(8));
+	     bp.enterPayeeCity("city_" + randomString(4));
+	     bp.enterPayeeState("state_" + randomString(2));
+	     bp.enterPayeeZip("560009");
+	     bp.enterPayeePhone("98" + randomNum(8));
+	     bp.enterPayeeAccountNumber(accNum);
+	     bp.enterVerifyAccountNumber(accNum);
+	     bp.enterAmount(String.valueOf(billAmount));
+	     bp.selectFromAccount();
+	     logger.info("Bill pay form filled with payee: " + billPayeeName);
+ 
+	     bp.clickSendPayment();
+	     logger.info("Send Payment clicked");
+ 
+	     String msg = bp.getBillPayCompleteMsg();
+	     logger.info("Bill pay result text: " + msg);
+	     Assert.assertTrue(msg.contains("Bill Payment Complete"), "Bill payment confirmation heading not shown!");
+	     logger.info("Bill Payment Complete heading verified");
+ 
+	     // billPayCompleteMsg now returns the whole #billpayResult div text
+	     // (heading + confirmation sentence + "See Account Activity..." line)
+	     Assert.assertTrue(msg.contains(billPayeeName), "Payee name missing from confirmation text!");
+	     Assert.assertTrue(msg.contains("was successful"), "Success wording missing from confirmation text!");
+ 
+	     // Verify checking balance dropped by the bill amount
+	     AccountsOverviewPage ao = new AccountsOverviewPage(driver);
+	     ao.clickAccOverview();
+	     checkingBalanceAfterBillPay = ao.getCheckAccBalance();
+ 
+	     double beforeBill = Double.parseDouble(checkingBalanceAfter.replace("$","").replace(",",""));
+	     double afterBill = Double.parseDouble(checkingBalanceAfterBillPay.replace("$","").replace(",",""));
+ 
+	     Assert.assertEquals(afterBill, beforeBill - billAmount, 0.001,
+	         "Checking balance not reduced correctly after bill payment!");
+	     logger.info("Checking balance correctly reduced by $" + billAmount);
+	     logger.info("=== Bill Payment Step 6 Completed Successfully ===");
+	 }
+	 
+	 @Test(priority=7, dependsOnMethods={"verifyBillPayment"})
 	 public void verifyRequestLoan() throws Exception {
 
 	     logger.info("=== Request Loan Step 6 Started ===");
@@ -299,7 +356,29 @@ public class TC_E2E_BankingFlow_004  extends BaseClass{
 	     logger.info("=== Request Loan Step 6 Completed Successfully ===");
 	 }
 	 
-	 @Test(priority=7, dependsOnMethods={"verifyRequestLoan"})
+	 @Test(priority=8, dependsOnMethods={"verifyRequestLoan"}, groups={"regression", "banking"})
+	 public void verifyProfileUpdate() {
+	     logger.info("=== Profile Update Step 8 Started ===");
+	     UpdateProfilePage up = new UpdateProfilePage(driver);
+
+	     up.clickUpdateContactInfo();
+	     logger.info("Update Contact Info link clicked");
+
+	     updatedZip = "56028";
+	     up.setZip(updatedZip);
+	     logger.info("Entered new zip code: " + updatedZip);
+
+	     up.clickUpdateProfile();
+	     logger.info("Update Profile button clicked");
+
+	     String confirmation = up.getConfirmationTitle();
+	     logger.info("Confirmation received: " + confirmation);
+	     Assert.assertNotNull(confirmation, "No confirmation shown after profile update!");
+
+	     logger.info("=== Profile Update Step 8 Completed Successfully ===");
+	 }
+	 
+	 @Test(priority=9, dependsOnMethods={"verifyProfileUpdate"})
 	 public void verifyLogout() throws Exception
 	 {
 	     logger.info("=== Logout Step 7 Started ===");

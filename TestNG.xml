@@ -4,22 +4,24 @@
 <suite name="eBanking Suite">
 	
 	<listeners>
-        <listener class-name="com.eNetBanking.utilities.Reporting" />
+     <listener class-name="com.eNetBanking.utilities.Reporting" />
+    <listener class-name="com.eNetBanking.utilities.RetryListener"/>
     </listeners>
     	
     <test name="ChromeTest">
         <parameter name="browser" value="chrome"/>
-        <groups>
+        <!-- <groups>
             <run>
                 <include name="banking"/> 
             </run>
-        </groups>
+        </groups> 
+         -->
         <classes>
         
-            <!-- <class name="com.eNetBanking.testCases.TC_LoginPage_001"/>  -->
+              <!--  <class name="com.eNetBanking.testCases.TC_LoginPage_001"/> -->
             <!-- <class name="com.eNetBanking.testCases.Tc_LoginDDT_002"/> -->
-           <!--  <class name="com.eNetBanking.testCases.Tc_AddNewCustomer_003"/> --> 
-         	 <class name="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>  
+             <!-- <class name="com.eNetBanking.testCases.Tc_AddNewCustomer_003"/>   -->
+         	  <class name="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>   
 		 <!--  <class name="com.eNetBanking.testCases.TC_HeaderFooterValidation_005"/> -->
 		   
         </classes>

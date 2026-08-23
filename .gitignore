@@ -1,0 +1,27 @@
+# Maven build output
+target/
+
+# TestNG / test execution reports (regenerated on every run)
+test-output/
+
+# Application logs
+log/
+*.log
+
+# Screenshots captured during test runs
+Screenshots/
+ScreenShots/
+
+# WebDriver binaries (download separately per environment, don't version)
+Drivers/*.exe
+
+# IDE files
+.classpath
+.project
+.settings/
+*.iml
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
