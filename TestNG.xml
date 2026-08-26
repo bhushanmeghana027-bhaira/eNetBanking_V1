@@ -19,11 +19,17 @@
         <classes>
         
               <!--  <class name="com.eNetBanking.testCases.TC_LoginPage_001"/> -->
-            <!-- <class name="com.eNetBanking.testCases.Tc_LoginDDT_002"/> -->
-             <!-- <class name="com.eNetBanking.testCases.Tc_AddNewCustomer_003"/>   -->
-         	  <class name="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>   
+             <!-- <class name="com.eNetBanking.testCases.Tc_LoginDDT_002"/>  -->
+               <class name="com.eNetBanking.testCases.Tc_AddNewCustomer_003"/>   
+         	 <!--  <class name="com.eNetBanking.testCases.TC_E2E_BankingFlow_004"/>  -->  
 		 <!--  <class name="com.eNetBanking.testCases.TC_HeaderFooterValidation_005"/> -->
 		   
+        </classes>
+    </test>
+    
+    <test name="ApiTest">
+        <classes>
+          <!--   <class name="com.eNetBanking.apiTests.Tc_ApiTest_AccountCreation_001"/>  -->
         </classes>
     </test>
 
